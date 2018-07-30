@@ -5,3 +5,5 @@
 ![](https://trello-attachments.s3.amazonaws.com/5951110c522c7d63906fb656/5a6a53233903bcbabf90b144/712e6d4a49a35775fd42b7d7996019f5/image.png)
 
 ![](https://trello-attachments.s3.amazonaws.com/5951110c522c7d63906fb656/5a6a53233903bcbabf90b144/6c5f85a570e23d3b0ac87586f092cb29/image.png)
+
+> The design is really important, with very thorough consideration of approvals and auditing
