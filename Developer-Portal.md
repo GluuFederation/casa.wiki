@@ -9,14 +9,20 @@
 > The design is really important, with very thorough consideration of approvals and auditing
 
 ### Requirements
+User Types:
+* Developer - User who has right to CRUD it's clients, and request for scope addition
+* Administrator - User who supervise, he is able to accept scope requests
+**Should Administrator be a super role of Developer? <br>
+(For example, should it be able to CRUD clients? should it be able to manage all clients?)**
 
-| Name  | Use Case |
-| ----- | -------- |
-| Create OP client | 1. User logs into Developer portal<br>2. User fills client form<br>3. User saves client<br>4. Client is created in OP |
-| View OP client list | 1. User logs into Developer portal<br> 2. By default user sees list of owned clients |
-| View OP client details | 1. User logs into Developer portal<br> 2. User clicks on client name<br> 3. User can see details about client (Should it contain the same data as OP Client view from CE?) |
-| Edit OP client | 1. User logs into Developer portal<br> 2. User clicks on client edit icon<br> 3. User can change the client data (should it be the same as in CE?)<br> 3. Data is changed in CE |
-| Delete OP client | 1. User logs into Developer portal<br> 2. User clicks on client edit icon<br> 3. Client is deleted in CE |
-| Scope requesting | 1. User logs into Developer portal<br> 2. User clicks on client edit icon<br> 3. User clicks on scope request button<br> 4. User selects scopes from list and accepts<br> 5. Request appears in pending request list<br> 5. After approval client gets the scopes |
-| Scope manual approval | 1. Admin logs into Developer portal<br>2. Admin clicks on pending requests<br> 3. Admin sees requests list with client details, user details and requested scopes and buttons to accept/reject.<br> 4.Request disappears form list, user is notified|
-| Admin scope accept script | 1. Admin logs into Developer portal<br> 2. Admin clicks on accepting scripts list<br> 3. Admin can enter custom script (language?), per scope (group of scopes) which returns True/False<br> 4. Script is executed each time assigned scope is requested. |
+
+| Name  | Actor | Use Case |
+| ----- | ------ | -------- |
+| Create OP client | Developer | 1. Developer logs into Gluu Casa<br>2. Developer clicks Developer portal tab<br>2. Developer fills client form<br>3. Developer saves client<br>4. Client is created in OP |
+| View OP client list | Developer | 1. Developer logs into Gluu Casa<br>2. Developer clicks Developer portal tab<br> 2. By default Developer sees list of owned clients |
+| View OP client details  | Developer | 1. Developer logs into Gluu Casa<br>2. Developer clicks Developer portal tab<br> 2. Developer clicks on client name<br> 3. Developer can see details about client (Should it contain the same data as OP Client view from CE?) |
+| Edit OP client | Developer | 1. Developer logs into Gluu Casa<br>2. Developer clicks Developer portal tab<br> 2. Developer clicks on client edit icon<br> 3. Developer can change the client data (should it be the same as in CE?)<br> 3. Data is changed in CE |
+| Delete OP client | Developer | 1. Developer logs into Gluu Casa<br>2. Developer clicks Developer portal tab<br> 2. Developer clicks on client edit icon<br> 3. Client is deleted in CE |
+| Scope requesting | Developer | 1. Developer logs into Gluu Casa<br>2. Developer clicks Developer portal tab<br> 2. Developer clicks on client edit icon<br> 3. Developer clicks on scope request button<br> 4. Developer selects scopes from list and accepts<br> 5. Request appears in pending request list, Administrator is notified (**all of Administrators?**) <br> 5. After approval client gets the scopes |
+| Scope manual approval | Administrator | 1. Administrator logs into Gluu Casa<br>2. Administrator clicks Developer portal tab<br>2. Administrator clicks on pending requests<br> 3. Administrator sees requests list with client details, Developer details and requested scopes and buttons to accept/reject.<br> 4.Request disappears form list, Developer is notified (email)|
+| Admin scope accept script | Administrator | 1. Administrator logs into Gluu Casa<br>2. Administrator clicks Developer portal tab<br> 2. Administrator clicks on accepting scripts list<br> 3. Administrator can enter custom script (language?), per scope (group of scopes) which returns True/False<br> 4. Script is executed each time assigned scope is requested. |
