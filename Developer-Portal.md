@@ -8,14 +8,20 @@
 
 > The design is really important, with very thorough consideration of approvals and auditing
 
-### Requirements
-User Types:
+## Requirements
+### User Types
 * Developer - User who has right to CRUD it's clients, and request for scope addition
-* Administrator - User who supervise, he is able to accept scope requests
+* Administrator - User who supervise, he is able to accept scope requests<br>
 **Should Administrator be a super role of Developer? <br>
 (For example, should it be able to CRUD clients? should it be able to manage all clients?)**
 
+User types are provided by Gluu server as attributes from scope (i.e. casa):
+* casa-developer [Boolean]
+* casa-admin [Boolean] <br>
+**Should we add additional LDAP schema for casa attributes?**
 
+
+### Use cases
 | Name  | Actor | Use Case |
 | ----- | ------ | -------- |
 | Create OP client | Developer | 1. Developer logs into Gluu Casa<br>2. Developer clicks Developer portal tab<br>2. Developer fills client form<br>3. Developer saves client<br>4. Client is created in OP |
@@ -29,7 +35,7 @@ User Types:
 
 
 
-**Client values to edit**
+## Client values to edit
 
 | Client field | Access | Is in Developer portal | 
 | -------- |-------- |--------- |
