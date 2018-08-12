@@ -26,3 +26,55 @@ User Types:
 | Scope requesting | Developer | 1. Developer logs into Gluu Casa<br>2. Developer clicks Developer portal tab<br> 2. Developer clicks on client edit icon<br> 3. Developer clicks on scope request button<br> 4. Developer selects scopes from list and accepts<br> 5. Request appears in pending request list, Administrator is notified (**all of Administrators?**) <br> 5. After approval client gets the scopes |
 | Scope manual approval | Administrator | 1. Administrator logs into Gluu Casa<br>2. Administrator clicks Developer portal tab<br>2. Administrator clicks on pending requests<br> 3. Administrator sees requests list with client details, Developer details and requested scopes and buttons to accept/reject.<br>4. In case of rejection Administrator has to fill reason field which is forwarded to Developer <br>5.Request disappears form list, Developer is notified (email)|
 | Admin scope accept script | Administrator | 1. Administrator logs into Gluu Casa<br>2. Administrator clicks Developer portal tab<br> 2. Administrator clicks on accepting scripts list<br> 3. Administrator can enter custom script (language?), per scope (group of scopes) which returns True/False<br> 4. Script is executed each time assigned scope is requested. |
+
+
+
+**Client values to edit**
+
+| Client field | Access | Is in Developer portal | 
+| -------- |-------- |--------- |
+| Inum 								| READ | YES |
+| Client Name:						| WRITE | YES |
+| Client Description:				| WRITE | YES |
+| Client Secret: 					| WRITE (plaintext?) | YES |
+| Application Type:					| WRITE | YES |
+| Pre-Authorization:				| WRITE | YES |
+| Persist Client Authorizations:	| WRITE | YES |
+| Logo URI:							| WRITE | YES |
+| Client URI:						| WRITE | YES |
+| Policy URI:						| WRITE | YES |
+| Terms of Service URI:				| WRITE | YES |
+| JWKS URI:							| ? | ? |
+| JWKS:								| ? | ? |
+| Sector Identifier URI:			| ? | ? |
+| Subject Type:						| ? | ? |
+| JWS alg Algorithm for signing the ID Token:					| ? | ? |
+| JWE alg Algorithm for encrypting the ID Token:				| ? | ? |
+| JWE enc Algorithm for encrypting the ID Token:				| ? | ? |
+| JWS alg Algorithm for signing the UserInfo Responses:			| ? | ? |
+| JWE alg Algorithm for encrypting the UserInfo Responses:		| ? | ? |
+| JWE enc Algorithm for encrypting the UserInfo Responses:		| ? | ? |
+| JWS alg Algorithm for signing Request Objects:				| ? | ? |
+| JWE alg Algorithm for encrypting Request Objects:				| ? | ? |
+| JWE enc Algorithm for encrypting Request Objects:				| ? | ? |
+| Authentication method for the Token Endpoint:					| ? | ? |
+| JWS alg Algorithm for Authentication method to Token Endpoint:| WRITE | YES |
+| Default Maximum Authentication Age:							| ? | ? |
+| Require Auth Time:											| ? | ? |
+| Redirect Login URIs:											| WRITE | YES |
+| Post Logout Redirect URIs: 									| WRITE | YES |
+| Claim Redirect URIs:											| WRITE | YES |
+| Scopes:														| WRITE(request) | YES |
+| Individually Requested Claims:								| WRITE | YES |
+| Response Types:												| WRITE | YES |
+| Grant Types:  												| WRITE | YES |
+| Contacts:														| WRITE | YES |
+| Request URIs:													| WRITE | YES |
+| Authorized JavaScript Origins:								| ? | ? |
+| Front Channel Logout URI:										| ? | ? |
+| Logout Session Required:										| ? | ? |
+| Include Claims In Id Token:									| ? | ? |
+| Refresh Token Lifetime:										| ? | ? |
+| oxd Id:														| ? | ? |
+| Disabled:														| WRITE | YES |	
+| Client's Registration Expires: 								| WRITE | YES |
