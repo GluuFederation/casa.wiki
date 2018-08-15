@@ -20,6 +20,23 @@ User types are provided by Gluu server as attributes from scope (i.e. casa):
 * casa-admin [Boolean] <br>
 **Should we add additional LDAP schema for casa attributes?**
 
+### Persistance
+We need to store data on developer portal. The requirements for data storage are:
+* horizontally scaleable
+* lightweight
+* persistent
+
+
+**Proposition: Redis with persistance**
+
+**Where the relation client-developer should be stored:**
+* **CE oxAuthClient associatedPerson entry**
+* **developer portal persistence**
+
+### Messaging
+Developer portal should have convenient way to define message channel to notify about approval_request/approval_decision. The messaging mechanism should allow convenient way to configure
+notification channels (i.e default would be email but organization can add custom channel to trigger internal notification system).<br>
+**Proposition: ?**
 
 ### Use cases
 | Name  | Actor | Use Case |
