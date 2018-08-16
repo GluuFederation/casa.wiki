@@ -13,15 +13,9 @@
 
 ## Requirements
 ### User Types
-* Developer - User who has right to CRUD it's clients, and request for scope addition
-* Administrator - User who supervise, he is able to accept scope requests<br>
-**Should Administrator be a super role of Developer? <br>
-(For example, should it be able to CRUD clients? should it be able to manage all clients?)**
-
-User types are provided by Gluu server as attributes from scope (i.e. casa):
-* casa-developer [Boolean]
-* casa-admin [Boolean] <br>
-**Should we add additional LDAP schema for casa attributes?**
+* Developer - An authenticated person who can register clients and request additional scopes. We could use `role`, which is a default `gluuPerson` attribute. We may want to create a `role` OpenID scope, and require a configurable value, like `developer` to enable client registration. 
+ 
+* Administrator - A person who can manage scope requests on behalf of an organization. If we use the `role` attribute, as mentioned above, the value could also be configurable, for example `casa_admin`<br>
 
 ### Persistance
 We need to store data on developer portal. The requirements for data storage are:
@@ -29,8 +23,7 @@ We need to store data on developer portal. The requirements for data storage are
 * lightweight
 * persistent
 
-
-**Proposition: Redis with persistance and stunnel**
+**Proposition: Redis with persistence and stunnel**
 
 **Where the relation client-developer should be stored:**
 * **CE oxAuthClient associatedPerson entry**
