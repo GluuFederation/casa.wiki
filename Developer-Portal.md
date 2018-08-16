@@ -28,7 +28,7 @@ The database layer should be abstracted, with different implementations possible
 
 The first persistence implementation should be LDAP. 
 
-* We should update  gluuPerson objectclass to add the attribute "oxAssociatedClient", which should reference the DN of the client (better for referential integrity). Casa should then lookup the respective client.
+* We should update  gluuPerson objectclass to add the attribute "oxAssociatedClient", which should reference the DN of the client. Casa should then lookup the respective client.
 
 ### Messaging
 Developer portal should have convenient way to define message channel to notify about approval_request/approval_decision. The messaging mechanism should allow convenient way to configure
