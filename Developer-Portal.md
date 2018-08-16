@@ -18,29 +18,17 @@
 
 ### OpenID scopes / claims
 The scope and claim which convey the Casa Role should be configurable. 
+![](https://www.gluu.org/blog/wp-content/uploads/2018/08/casa_dev_portal_scope_claim.png)
 
+The Gluu Server admin would have to make sure that this scope existed, the claim was associated with it, and that Casa was authorized to request this scope. 
 
-We could use `role`, which is a default `gluuPerson` attribute. We may want to create a `role` OpenID scope, and require a configurable value, like `developer` to enable client registration. 
- 
-If we use the `role` attribute, as mentioned above, the value could also be configurable, for example `casa_admin`<br>
+### Persistence
 
-### Persistance
-We need to store data on developer portal. The requirements for data storage are:
-* horizontally scaleable
-* lightweight
-* persistent
+The database layer should be abstracted, with different implementations possible. 
 
-**Proposition: Redis with persistence and stunnel**
+The first persistence implementation should be LDAP. 
 
-**Where the relation client-developer should be stored:**
-* **CE oxAuthClient associatedPerson entry**
-* **developer portal persistence**
-
-| CE oxAuthClient | Developer portal | 
-|----------------|-----------|
-| All client data in one place in CE | Relation used in dev portal stored in dev portal |
-| Ldap schema has field associatedPerson which is ok for now but can be difficult to have more complex structures later | we are free to design complex data structure |
- 
+* We should update  gluuPerson objectclass to add the attribute "oxAssociatedClient", which should reference the DN of the client (better for referential integrity). Casa should then lookup the respective client.
 
 ### Messaging
 Developer portal should have convenient way to define message channel to notify about approval_request/approval_decision. The messaging mechanism should allow convenient way to configure
