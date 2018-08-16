@@ -15,9 +15,11 @@
 ### Casa Role
 * Developer - An authenticated person who can register clients and request additional scopes. 
 * Administrator - A person who can manage scope requests on behalf of an organization. 
+![](https://www.gluu.org/blog/wp-content/uploads/2018/08/casa_client_view.png)
 
 ### OpenID scopes / claims
 The scope and claim which convey the Casa Role should be configurable. 
+
 ![](https://www.gluu.org/blog/wp-content/uploads/2018/08/casa_dev_portal_scope_claim.png)
 
 The Gluu Server admin would have to make sure that this scope existed, the claim was associated with it, and that Casa was authorized to request this scope. 
