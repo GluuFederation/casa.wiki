@@ -12,10 +12,17 @@
 [https://github.com/GluuFederation/casa-ee-plugins](https://github.com/GluuFederation/casa-ee-plugins)
 
 ## Requirements
-### User Types
-* Developer - An authenticated person who can register clients and request additional scopes. We could use `role`, which is a default `gluuPerson` attribute. We may want to create a `role` OpenID scope, and require a configurable value, like `developer` to enable client registration. 
+### Casa Role
+* Developer - An authenticated person who can register clients and request additional scopes. 
+* Administrator - A person who can manage scope requests on behalf of an organization. 
+
+### OpenID scopes / claims
+The scope and claim which convey the Casa Role should be configurable. 
+
+
+We could use `role`, which is a default `gluuPerson` attribute. We may want to create a `role` OpenID scope, and require a configurable value, like `developer` to enable client registration. 
  
-* Administrator - A person who can manage scope requests on behalf of an organization. If we use the `role` attribute, as mentioned above, the value could also be configurable, for example `casa_admin`<br>
+If we use the `role` attribute, as mentioned above, the value could also be configurable, for example `casa_admin`<br>
 
 ### Persistance
 We need to store data on developer portal. The requirements for data storage are:
