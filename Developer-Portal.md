@@ -31,9 +31,7 @@ The first persistence implementation should be LDAP.
 * We should update  gluuPerson objectclass to add the attribute "oxAssociatedClient", which should reference the DN of the client. Casa should then lookup the respective client.
 
 ### Messaging
-Developer portal should have convenient way to define message channel to notify about approval_request/approval_decision. The messaging mechanism should allow convenient way to configure
-notification channels (i.e default would be email but organization can add custom channel to trigger internal notification system).<br>
-**Proposition: ?**
+As Casa is the portal for approval of requests (originally I was thinking oxTrust), we can handle everything internally. I don't think we need messaging after all.
 
 ### Use cases
 | Name  | Actor | Use Case |
