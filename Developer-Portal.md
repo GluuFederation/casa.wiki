@@ -30,6 +30,8 @@ The first persistence implementation should be LDAP.
 
 * We should update  gluuPerson objectclass to add the attribute "oxAssociatedClient", which should reference the DN of the client. Casa should then lookup the respective client.
 
+* We could add an attribute called `casaPendingRequests` to the `oxAuthClient` that contains a JSON object that contains the details of the request. For example: `{"sub":"mike@gluu.org", "scopes":["profile","email"]}` Casa could then search `ou=clients,o=(org-inum),o=gluu` for `casaPendingRequests=*`
+
 ### Messaging
 As Casa is the portal for approval of requests (originally I was thinking oxTrust), we can handle everything internally. I don't think we need messaging after all.
 
