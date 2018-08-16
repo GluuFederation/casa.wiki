@@ -8,6 +8,9 @@
 
 > The design is really important, with very thorough consideration of approvals and auditing
 
+## Repository
+[https://github.com/GluuFederation/casa-ee-plugins](https://github.com/GluuFederation/casa-ee-plugins)
+
 ## Requirements
 ### User Types
 * Developer - User who has right to CRUD it's clients, and request for scope addition
@@ -27,11 +30,17 @@ We need to store data on developer portal. The requirements for data storage are
 * persistent
 
 
-**Proposition: Redis with persistance**
+**Proposition: Redis with persistance and stunnel**
 
 **Where the relation client-developer should be stored:**
 * **CE oxAuthClient associatedPerson entry**
 * **developer portal persistence**
+
+| CE oxAuthClient | Developer portal | 
+|----------------|-----------|
+| All client data in one place in CE | Relation used in dev portal stored in dev portal |
+| Ldap schema has field associatedPerson which is ok for now but can be difficult to have more complex structures later | we are free to design complex data structure |
+ 
 
 ### Messaging
 Developer portal should have convenient way to define message channel to notify about approval_request/approval_decision. The messaging mechanism should allow convenient way to configure
