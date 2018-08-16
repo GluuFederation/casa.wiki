@@ -22,6 +22,9 @@ The scope and claim which convey the Casa Role should be configurable.
 
 The Gluu Server admin would have to make sure that this scope existed, the claim was associated with it, and that Casa was authorized to request this scope. 
 
+### Client expiration
+Casa should display the client expiration date in red if it is less then 30 days.  Admins should also get a request to approve client extensions requests. 
+
 ### Persistence
 
 The database layer should be abstracted, with different implementations possible. 
@@ -30,7 +33,7 @@ The first persistence implementation should be LDAP.
 
 * We should update  gluuPerson objectclass to add the attribute "oxAssociatedClient", which should reference the DN of the client. Casa should then lookup the respective client.
 
-* We could add an attribute called `casaPendingRequests` to the `oxAuthClient` that contains a JSON object that contains the details of the request. For example: `{"sub":"mike@gluu.org", "scopes":["profile","email"]}` Casa could then search `ou=clients,o=(org-inum),o=gluu` for `casaPendingRequests=*`
+* We could add an attribute called `casaPendingRequests` to the `oxAuthClient` that contains a JSON object that contains the details of the request. For example: `{"sub":"user@spam.com", "scopes":["profile","email"]}` or `{"sub":"user@spam.com", "expiration":"12/31/19"}` for an extension request. Casa could then search `ou=clients,o=(org-inum),o=gluu` for `casaPendingRequests=*`
 
 ### Messaging
 As Casa is the portal for approval of requests (originally I was thinking oxTrust), we can handle everything internally. I don't think we need messaging after all.
