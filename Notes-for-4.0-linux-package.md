@@ -8,7 +8,7 @@
 	contains package for **oxd-server 4.0**
 
 /opt/gluu/python/libs
-	contains the contents of this folder (4 files): https://github.com/GluuFederation/casa/tree/master/extras/scripts
+	contains the contents of this folder (5 files): https://github.com/GluuFederation/casa/tree/master/extras/scripts
 	
 /install/community-edition-setup
 	setup_casa.py (use https://github.com/GluuFederation/casa/raw/master/installer/setup_casa.py)
