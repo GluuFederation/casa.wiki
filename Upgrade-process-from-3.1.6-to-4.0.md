@@ -21,14 +21,18 @@ Casa 4.0 requires oxd 4.0 while Casa 3.1.6 used oxd 3.1.4 (socket only or socket
 - If no oxd installation was detected, show the following message:
 
    ```
-   Your current casa installation points to an oxd 3.1.4 server located at {host}:{port}. Casa 4.0 
-   now depends on oxd 4.0, do you have an oxd 4.0 installation available? [y|N]
+   Your current casa installation points to an oxd 3.1.4 server located at {host}:{port}. 
+   Casa 4.0 now depends on oxd 4.0, do you have an oxd 4.0 installation available? [y|N]
    ```
    where `host` and `port` values can be found in `oxd_config` section of file `/etc/gluu/conf/casa.json`
 
    - If user hits 'no', show prompt `Install oxd-server on this host now? [y|N]`
       - If user hits 'no', show `An oxd 4.0 instance is required for this product to run.` and exit the upgrade tool.
       - Otherwise install oxd 4.0 (package found at /tmp/casa/opt/gluu-server/opt/dist/oxd)
+
+   - Otherwise, show prompt `Enter the URL + port of your oxd-server` and parse the URL (as a guide use [this](https://github.com/GluuFederation/casa/blob/version_3.1.6/installer/setup_casa.py#L208-L220)
+
+The intent of this section is grabbing host and port of oxd 4.0 (it will be `localhost` and `8443` if it was installed locally by the upgrade process, or whatever the user entered in the prompt `Enter the URL + port of your oxd-server`.
 
 Display some notes
 https://ox.gluu.org/maven/org/gluu/casa/4.0.0-SNAPSHOT/casa-4.0.0-SNAPSHOT.war
