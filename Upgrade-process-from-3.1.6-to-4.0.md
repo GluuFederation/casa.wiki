@@ -32,11 +32,18 @@ Casa 4.0 requires oxd 4.0 while Casa 3.1.6 used oxd 3.1.4 (socket only or socket
 
    - Otherwise, show prompt `Enter the URL + port of your oxd-server` and parse the URL (as a guide use [this](https://github.com/GluuFederation/casa/blob/version_3.1.6/installer/setup_casa.py#L208-L220)
 
-The intent of this section is grabbing host and port of oxd 4.0 (it will be `localhost` and `8443` if it was installed locally by the upgrade process, or whatever the user entered in the prompt `Enter the URL + port of your oxd-server`.
+The intent of this section is grabbing host and port of oxd 4.0 (it will be `localhost` and `8443` if oxd was installed locally by the upgrade process), or whatever the user entered when prompted `Enter the URL + port of your oxd-server`.
 
 Display some notes
 https://ox.gluu.org/maven/org/gluu/casa/4.0.0-SNAPSHOT/casa-4.0.0-SNAPSHOT.war
 
+## External Config files updates
+
+Update .conf file changing casa port 8091 -> 8099
+
+Update port also in the equivalent file for this: https://github.com/GluuFederation/community-edition-setup/blob/version_3.1.6/templates/jetty/casa
+
+And any other places you consider so the casa service starts and stops appropriately
 
 "authorized-clients"
 "custom-branding"
