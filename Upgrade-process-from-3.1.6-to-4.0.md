@@ -1,0 +1,41 @@
+# Upgrade notes
+
+## Show intro messages
+It is up to you showing users some intro text
+
+## Download files
+Download the casa 4.0 installer to a temp location (eg. /tmp) inside chroot and extract it (eg. /tmp/casa). 
+
+Currently we have beta links only, eg. `https://repo.gluu.org/debian/pool/main/stretch-testing/gluu-server-4.0_55-beta1~Db9stretch_amd64.deb`.
+
+## stop casa service
+
+## oxd
+
+Casa 4.0 requires oxd 4.0 while Casa 3.1.6 used oxd 3.1.4 (socket only or socket + https flavor), thus we should automate the oxd upgrade the following way:
+
+- If oxd 3.1.4 is installed in chroot, warn the user (show yes/no prompt) that it will be removed and replaced by oxd 4.0
+   - If user hits 'no', show `An oxd 4.0 instance is required for this product to run.` and exit the upgrade tool.
+   - Otherwise, uninstall oxd 3.1.4 and install oxd 4.0 (package found at /tmp/casa/opt/gluu-server/opt/dist/oxd)
+
+- If no oxd installation was detected, show the following message:
+
+   ```
+   Your current casa installation points to an oxd 3.1.4 server located at {host}:{port}. Casa 4.0 
+   now depends on oxd 4.0, do you have an oxd 4.0 installation available? [y|N]
+   ```
+   where `host` and `port` values can be found in `oxd_config` section of file `/etc/gluu/conf/casa.json`
+
+   - If user hits 'no', show prompt `Install oxd-server on this host now? [y|N]`
+      - If user hits 'no', show `An oxd 4.0 instance is required for this product to run.` and exit the upgrade tool.
+      - Otherwise install oxd 4.0 (package found at /tmp/casa/opt/gluu-server/opt/dist/oxd)
+
+Display some notes
+https://ox.gluu.org/maven/org/gluu/casa/4.0.0-SNAPSHOT/casa-4.0.0-SNAPSHOT.war
+
+
+"authorized-clients"
+"custom-branding"
+"strong-authn-settings"
+"account-linking"
+"inwebo-plugin"
