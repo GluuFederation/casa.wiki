@@ -1,5 +1,3 @@
-# Upgrade notes
-
 ## Show intro messages
 It is up to you showing users some intro text
 
@@ -34,16 +32,24 @@ Casa 4.0 requires oxd 4.0 while Casa 3.1.6 used oxd 3.1.4 (socket only or socket
 
 The intent of this section is grabbing host and port of oxd 4.0 (it will be `localhost` and `8443` if oxd was installed locally by the upgrade process), or whatever the user entered when prompted `Enter the URL + port of your oxd-server`.
 
-Display some notes
-https://ox.gluu.org/maven/org/gluu/casa/4.0.0-SNAPSHOT/casa-4.0.0-SNAPSHOT.war
-
 ## External Config files updates
 
-Update .conf file changing casa port 8091 -> 8099
+Update Apache .conf file changing casa port 8091 -> 8099
 
-Update port also in the equivalent file for this: https://github.com/GluuFederation/community-edition-setup/blob/version_3.1.6/templates/jetty/casa
+Update port in the equivalent file for this: https://github.com/GluuFederation/community-edition-setup/blob/version_3.1.6/templates/jetty/casa
 
 And any other places you consider so the casa service starts and stops appropriately
+
+## Update casa war file
+
+Move file /tmp/casa/opt/gluu-server/opt/dist/gluu/casa.war to /opt/gluu/jetty/casa/webapps
+
+## Update installer files
+
+Move files in /tmp/casa/opt/gluu-server/install/community-edition-setup to /install/community-edition-setup
+
+## Update configuration file
+
 
 "authorized-clients"
 "custom-branding"
