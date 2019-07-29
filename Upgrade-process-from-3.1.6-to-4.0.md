@@ -1,3 +1,5 @@
+**Requisites**: oxauth.war already updated to 4.0
+
 ## Show intro messages
 It is up to you showing users some intro text
 
@@ -6,9 +8,9 @@ Download the casa 4.0 installer to a temp location (eg. /tmp) inside chroot and 
 
 Currently we have beta links only, eg. `https://repo.gluu.org/debian/pool/main/stretch-testing/gluu-server-4.0_55-beta1~Db9stretch_amd64.deb`.
 
-## stop casa service
+## Stop casa service
 
-## oxd
+## OXD
 
 Casa 4.0 requires oxd 4.0 while Casa 3.1.6 used oxd 3.1.4 (socket only or socket + https flavor), thus we should automate the oxd upgrade the following way:
 
@@ -32,27 +34,132 @@ Casa 4.0 requires oxd 4.0 while Casa 3.1.6 used oxd 3.1.4 (socket only or socket
 
 The intent of this section is grabbing host and port of oxd 4.0 (it will be `localhost` and `8443` if oxd was installed locally by the upgrade process), or whatever the user entered when prompted `Enter the URL + port of your oxd-server`.
 
+## Update files
+
+Move file /tmp/casa/opt/gluu-server/opt/dist/gluu/casa.war to /opt/gluu/jetty/casa/webapps
+
+Move files in /tmp/casa/opt/gluu-server/install/community-edition-setup to /install/community-edition-setup
+
+Move files in /tmp/casa/opt/gluu-server/opt/gluu/python/libs to /opt/gluu/python/libs
+
 ## External Config files updates
 
 Update Apache .conf file changing casa port 8091 -> 8099
 
-Update port in the equivalent file for this: https://github.com/GluuFederation/community-edition-setup/blob/version_3.1.6/templates/jetty/casa
+Update port in the analog 4.0 file for this: https://github.com/GluuFederation/community-edition-setup/blob/version_3.1.6/templates/jetty/casa
 
 And any other places you consider so the casa service starts and stops appropriately
 
-## Update casa war file
+## Plugin updates
 
-Move file /tmp/casa/opt/gluu-server/opt/dist/gluu/casa.war to /opt/gluu/jetty/casa/webapps
+### authorized-clients
+TBD
 
-## Update installer files
+### custom-branding
+TBD
 
-Move files in /tmp/casa/opt/gluu-server/install/community-edition-setup to /install/community-edition-setup
+### strong-authn-settings"
+TBD
 
-## Update configuration file
+### account-linking
 
++ TBD
 
-"authorized-clients"
-"custom-branding"
-"strong-authn-settings"
-"account-linking"
-"inwebo-plugin"
+### inwebo-plugin
+TBD
+
+## Update configuration file casa.json
+
+From section `oxd_config` drop `use_https_extension` and `client` section.
+Drop `plugins` section.
+
+**Example**: This is how a *real*  casa.json looks like:
+
+```
+{
+  "enable_pass_reset" : true,
+  "use_branding" : false,
+  "log_level" : "TRACE",
+  "min_creds_2FA" : 1,
+  "ldap_settings" : {
+    "salt" : "/etc/gluu/conf/salt",
+    "ox-ldap_location" : "/etc/gluu/conf/ox-ldap.properties"
+  },
+  "policy_2fa" : [ "CUSTOM" ],
+  "trusted_dev_settings" : {
+    "location_exp_days" : 15,
+    "device_exp_days" : 30
+  },
+  "acr_plugin_mapping" : {
+    "inwebo" : "inwebo-plugin",
+    "super_gluu" : null,
+    "u2f" : null
+  },
+  "plugins" : [ {
+    "id" : "strong-authn-settings",
+    "relativePath" : "strong-authn-settings-3.1.5-SNAPSHOT-jar-with-dependencies.jar",
+    "state" : "STARTED"
+  }, {
+    "id" : "account-linking",
+    "relativePath" : "account-linking-3.1.6.Final.jar",
+    "state" : "STARTED"
+  }, {
+    "id" : "inwebo-plugin",
+    "relativePath" : "inwebo-plugin-0.1-jar-with-dependencies.jar",
+    "state" : "STARTED"
+  }, {
+    "id" : "hello-world-plugin",
+    "relativePath" : "hello-world-plugin-0.1-jar-with-dependencies.jar",
+    "state" : "STARTED"
+  } ],
+  "oxd_config" : {
+    "host" : "localhost",
+    "port" : 8069,
+    "authz_redirect_uri" : "https://dc.gu.org/casa",
+    "post_logout_uri" : "https://dc.gu.org/casa/bye.zul",
+    "frontchannel_logout_uri" : "https://dc.gu.org/casa/autologout",
+    "use_https_extension" : false,
+    "client" : {
+      "oxdId" : "3aeff426-1b51-4eab-bdae-62daffebf72b",
+      "clientName" : "gluu-casa_1549036621"
+    }
+  }
+}
+```
+After the upgrade (assuming oxd 4.0 was installed locally), it will become:
+
+```
+{
+  "enable_pass_reset" : true,
+  "use_branding" : false,
+  "log_level" : "TRACE",
+  "min_creds_2FA" : 1,
+  "ldap_settings" : {
+    "salt" : "/etc/gluu/conf/salt",
+    "ox-ldap_location" : "/etc/gluu/conf/ox-ldap.properties"
+  },
+  "policy_2fa" : [ "CUSTOM" ],
+  "trusted_dev_settings" : {
+    "location_exp_days" : 15,
+    "device_exp_days" : 30
+  },
+  "acr_plugin_mapping" : {
+    "inwebo" : "inwebo-plugin",
+    "super_gluu" : null,
+    "u2f" : null
+  },
+  "oxd_config" : {
+    "host" : "localhost",
+    "port" : 8443,
+    "authz_redirect_uri" : "https://dc.gu.org/casa",
+    "post_logout_uri" : "https://dc.gu.org/casa/bye.zul",
+    "frontchannel_logout_uri" : "https://dc.gu.org/casa/autologout"
+  }
+}
+```
+
+## Last steps
+
+Start casa service
+Restart apache
+Remove /tmp/casa
