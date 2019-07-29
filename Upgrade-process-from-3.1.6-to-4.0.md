@@ -1,7 +1,7 @@
 **Requisites**: oxauth.war already updated to 4.0
 
 ## Show intro messages
-It is up to you showing users some intro text
+It is up to you showing some intro text
 
 ## Download files
 Download the casa 4.0 installer to a temp location (eg. /tmp) inside chroot and extract it (eg. /tmp/casa). 
@@ -58,12 +58,19 @@ TBD
 ### custom-branding
 TBD
 
-### strong-authn-settings"
+### strong-authn-settings
 TBD
 
 ### account-linking
 
-+ TBD
+TBD
+
+Additionally, update /opt/gluu/jetty/oxauth/custom/pages/casa.xhtml with the file found at https://github.com/GluuFederation/casa/raw/master/plugins/account-linking/extras/casa.xhtml
+
+In the database, update attribute `oxScript` of the custom script with `displayName=casa` with the following contents: 
+https://github.com/GluuFederation/casa/raw/master/plugins/account-linking/extras/casa.py. Also increase by one the current value of `oxLevel` in that script.
+
+*Note*: Casa repo is private so you will need to include this couple of files in your package beforehand.
 
 ### inwebo-plugin
 TBD
@@ -71,6 +78,7 @@ TBD
 ## Update configuration file casa.json
 
 From section `oxd_config` drop `use_https_extension` and `client` section.
+
 Drop `plugins` section.
 
 **Example**: This is how a *real*  casa.json looks like:
@@ -161,5 +169,7 @@ After the upgrade (assuming oxd 4.0 was installed locally), it will become:
 ## Last steps
 
 Start casa service
+
 Restart apache
+
 Remove /tmp/casa
