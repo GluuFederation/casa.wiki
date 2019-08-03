@@ -56,7 +56,7 @@ And any other places you consider so the casa service starts and stops appropria
 If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `authorized-clients`, run 
 `rm /opt/gluu/jetty/casa/plugins/authorized-clients-*.jar`
 
-then copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
 
 ([below](#update-configuration-file-casajson) there is an example of how `plugins` section looks like)
 
@@ -65,7 +65,7 @@ If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `cus
 
 `rm /opt/gluu/jetty/casa/plugins/custom-branding-*.jar`
 
-then copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
 
 
 ### Strong authentication settings
@@ -73,7 +73,7 @@ If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `str
 
 `rm /opt/gluu/jetty/casa/plugins/strong-authn-settings-*.jar`
 
-then copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
 
 ### Account linking
 
@@ -81,7 +81,7 @@ If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `acc
 
 `rm /opt/gluu/jetty/casa/plugins/account-linking-*.jar`
 
-then copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+then to `/opt/gluu/jetty/casa/plugins` copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
 
 Additionally, update /opt/gluu/jetty/oxauth/custom/pages/casa.xhtml with the file found at https://github.com/GluuFederation/casa/raw/master/plugins/account-linking/extras/casa.xhtml
 
