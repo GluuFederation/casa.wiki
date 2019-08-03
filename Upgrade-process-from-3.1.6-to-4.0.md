@@ -52,18 +52,36 @@ And any other places you consider so the casa service starts and stops appropria
 
 ## Plugin updates
 
-### authorized-clients
-TBD
+### Consent management
+If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `authorized-clients`, run 
+`rm /opt/gluu/jetty/casa/plugins/authorized-clients-*.jar`
 
-### custom-branding
-TBD
+then copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
 
-### strong-authn-settings
-TBD
+([below](#update-configuration-file-casajson) there is an example of how `plugins` section looks like)
 
-### account-linking
+### Custom branding
+If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `custom-branding`, run 
 
-TBD
+`rm /opt/gluu/jetty/casa/plugins/custom-branding-*.jar`
+
+then copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+
+
+### Strong authentication settings
+If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `strong-authn-settings`, run 
+
+`rm /opt/gluu/jetty/casa/plugins/strong-authn-settings-*.jar`
+
+then copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+
+### Account linking
+
+If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `account-linking`, run 
+
+`rm /opt/gluu/jetty/casa/plugins/account-linking-*.jar`
+
+then copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
 
 Additionally, update /opt/gluu/jetty/oxauth/custom/pages/casa.xhtml with the file found at https://github.com/GluuFederation/casa/raw/master/plugins/account-linking/extras/casa.xhtml
 
@@ -72,8 +90,9 @@ https://github.com/GluuFederation/casa/raw/master/plugins/account-linking/extras
 
 *Note*: Casa repo is private so you will need to include this couple of files in your package beforehand.
 
-### inwebo-plugin
+### Inwebo
 TBD
+
 
 ## Update configuration file casa.json
 
