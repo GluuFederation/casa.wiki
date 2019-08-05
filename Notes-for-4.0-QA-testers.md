@@ -23,3 +23,5 @@ Here is how you can check if uninstallation did the job:
 - dir `/opt/gluu/jetty/casa` does not exist
 - file `/etc/gluu/conf/casa.json` does not exist
 - service casa does not exist
+
+**Side note**: Ensure casa also works properly when using couchbase backend. IMO, testing one rpm and one deb-based distro should suffice.
