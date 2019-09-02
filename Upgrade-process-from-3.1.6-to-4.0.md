@@ -91,7 +91,11 @@ https://github.com/GluuFederation/casa/raw/master/plugins/account-linking/extras
 *Note*: Casa repo is private so you will need to include this couple of files in your package beforehand.
 
 ### Inwebo
-TBD
+If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `inwebo-plugin`, run 
+
+`rm /opt/gluu/jetty/casa/plugins/inwebo-plugin-*.jar`
+
+then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
 
 
 ## Update configuration file casa.json
