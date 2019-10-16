@@ -2,14 +2,15 @@
 
 ## PRE-Reqs
 
-backup files
+backup whole ldap
+backup files (or entire chroot?)
 
 	- /opt/gluu/jetty/casa/static/i18n
 	- /etc/gluu/conf
 	- /etc/certs
 	- /etc/default/
-
-backup whole ldap
+        - /opt/gluu/jetty/oxauth/custom/libs
+        - /opt/gluu/jetty/oxauth/custom/pages
 
 ## PHASE 1-A
 upgrade CE to 4.0 (CE upgrade has been heavily tested, so should work fine)
