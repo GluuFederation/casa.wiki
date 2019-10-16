@@ -42,6 +42,8 @@ import users (requires ldif adjustments. we can reduce/filter the list of users.
 
 restore original admin password
 
+change ssl certs for lets encrypt ones (Ganesh)
+
 ## PHASE 2
 
 install casa 4.0 (Default installation)
