@@ -9,8 +9,8 @@ backup files (or entire chroot?)
 	- /etc/gluu/conf
 	- /etc/certs
 	- /etc/default/
-        - /opt/gluu/jetty/oxauth/custom/libs
-        - /opt/gluu/jetty/oxauth/custom/pages
+	- /opt/gluu/jetty/oxauth/custom/libs
+	- /opt/gluu/jetty/oxauth/custom/pages
 
 ## PHASE 1-A
 upgrade CE to 4.0 (CE upgrade has been heavily tested, so should work fine)
