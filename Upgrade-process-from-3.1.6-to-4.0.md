@@ -56,7 +56,7 @@ And any other places you consider so the casa service starts and stops appropria
 If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `authorized-clients`, run 
 `rm /opt/gluu/jetty/casa/plugins/authorized-clients-*.jar`
 
-then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found [here](https://casa.gluu.org/wp-content/uploads/2019/10/authorized-clients-4.0.Final-jar-with-dependencies.jar) (as long as `state` for that plugin is `STARTED`)
 
 ([below](#update-configuration-file-casajson) there is an example of how `plugins` section looks like)
 
@@ -65,7 +65,7 @@ If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `cus
 
 `rm /opt/gluu/jetty/casa/plugins/custom-branding-*.jar`
 
-then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found [here](https://casa.gluu.org/wp-content/uploads/2019/10/custom-branding-4.0.Final-jar-with-dependencies.jar) (as long as `state` for that plugin is `STARTED`)
 
 
 ### Strong authentication settings
@@ -73,7 +73,7 @@ If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `str
 
 `rm /opt/gluu/jetty/casa/plugins/strong-authn-settings-*.jar`
 
-then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found [here](https://casa.gluu.org/wp-content/uploads/2019/10/strong-authn-settings-4.0.Final-jar-with-dependencies.jar) (as long as `state` for that plugin is `STARTED`)
 
 ### Account linking
 
@@ -81,12 +81,12 @@ If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `acc
 
 `rm /opt/gluu/jetty/casa/plugins/account-linking-*.jar`
 
-then to `/opt/gluu/jetty/casa/plugins` copy the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+then to `/opt/gluu/jetty/casa/plugins` copy the jar file for this plugin which can be found [here](https://casa.gluu.org/wp-content/uploads/2019/10/account-linking-4.0.Final-jar-with-dependencies.jar) (as long as `state` for that plugin is `STARTED`)
 
-Additionally, update /opt/gluu/jetty/oxauth/custom/pages/casa.xhtml with the file found at https://github.com/GluuFederation/casa/raw/master/plugins/account-linking/extras/casa.xhtml
+Additionally, update /opt/gluu/jetty/oxauth/custom/pages/casa.xhtml with the file found at https://github.com/GluuFederation/casa/raw/version_4.0/plugins/account-linking/extras/casa.xhtml
 
 In the database, update attribute `oxScript` of the custom script with `displayName=casa` with the following contents: 
-https://github.com/GluuFederation/casa/raw/master/plugins/account-linking/extras/casa.py. Also increase by one the current value of `oxLevel` in that script.
+https://github.com/GluuFederation/casa/raw/version_4.0/plugins/account-linking/extras/casa.py. Also increase by one the current value of `oxLevel` in that script.
 
 *Note*: Casa repo is private so you will need to include this couple of files in your package beforehand.
 
