@@ -3,7 +3,11 @@
 /opt/dist/gluu
 	casa.war (use this: https://ox.gluu.org/maven/org/gluu/casa/4.0.Final/casa-4.0.Final.war)
 	twilio-7.17.0.jar (use this https://repo1.maven.org/maven2/com/twilio/sdk/twilio/7.17.0/twilio-7.17.0.jar)
-	
+
+/opt/dist/gluu/casa-al
+        https://github.com/GluuFederation/casa/raw/version_4.0/plugins/account-linking/extras/casa.xhtml
+	https://github.com/GluuFederation/casa/raw/version_4.0/plugins/account-linking/extras/casa.py
+
 /opt/dist/oxd
 	contains package for **oxd-server 4.0**
 
