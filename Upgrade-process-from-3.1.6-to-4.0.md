@@ -95,7 +95,7 @@ If `plugins` section of 3.1.6 `casa.json` contains an entry whose id equals `inw
 
 `rm /opt/gluu/jetty/casa/plugins/inwebo-plugin-*.jar`
 
-then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found at *link not available yet* (as long as `state` for that plugin is `STARTED`)
+then copy to `/opt/gluu/jetty/casa/plugins` the jar file for this plugin which can be found [here](https://casa.gluu.org/wp-content/uploads/2019/10/inwebo-plugin-4.0.Final-jar-with-dependencies.jar.zip) (as long as `state` for that plugin is `STARTED`)
 
 
 ## Update configuration file casa.json
