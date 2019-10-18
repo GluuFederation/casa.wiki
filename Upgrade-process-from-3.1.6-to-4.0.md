@@ -42,7 +42,7 @@ Move files in /tmp/casa/opt/gluu-server/install/community-edition-setup to /inst
 
 Move files in /tmp/casa/opt/gluu-server/opt/gluu/python/libs to /opt/gluu/python/libs
 
-If there was originally a file /opt/gluu/jetty/casa/.administrable preserve it after upgrade (this is an empty file used as marker) 
+Create an empty file /opt/gluu/jetty/casa/.administrable
 
 ## External Config files updates
 
