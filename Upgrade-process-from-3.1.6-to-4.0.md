@@ -42,6 +42,8 @@ Move files in /tmp/casa/opt/gluu-server/install/community-edition-setup to /inst
 
 Move files in /tmp/casa/opt/gluu-server/opt/gluu/python/libs to /opt/gluu/python/libs
 
+If there was originally a file /opt/gluu/jetty/casa/.administrable preserve it after upgrade (this is an empty file used as marker) 
+
 ## External Config files updates
 
 Update Apache .conf file changing casa port 8091 -> 8099
