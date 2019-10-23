@@ -198,3 +198,8 @@ Start casa service
 Restart apache
 
 Remove /tmp/casa
+
+## Addendum
+
+- `authorizationRequestCustomAllowedParameters` (oxauth json configuration) should be preserved in the upgrade, not harcoded
+- If account linking plugin was present in the 3.1.x, preserve for passport_social and passport_saml scripts the config  property named `authz_req_param_provider` (if it exist)
