@@ -6,6 +6,8 @@ Copy (overwriting if needed) [these files](https://github.com/GluuFederation/cas
 
 Update Casa scripts (https://github.com/GluuFederation/community-edition-setup/blob/version_4.1.0/static/extension/person_authentication/Casa.py and https://github.com/GluuFederation/community-edition-setup/blob/version_4.1.0/static/extension/client_registration/Casa.py)
 
+Update setup_casa.py and casa_cleanup.py scripts
+
 Apply plugin updates (see below)
 
 Start casa
