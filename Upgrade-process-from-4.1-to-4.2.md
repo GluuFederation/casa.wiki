@@ -16,3 +16,9 @@ we should add to `oxConfApplication` the following:
 ```
 allowed_cors_domains: ["http://acme.com", "https://some.gluu.foo"]
 ```
+
+Update acct linking plugin
+
+Since the app is open sourced, `/opt/dist/gluu/casa-al` does not exist anymore. The 2 files (xhtml + scripts) can be grabbed directly from github: https://github.com/GluuFederation/casa/tree/master/plugins/account-linking/extras
+
+The jar file is here
