@@ -4,6 +4,12 @@ Replace casa war: https://ox.gluu.org/maven/org/gluu/casa/4.1.0.Final/
 
 Copy (overwriting if needed) [these files](https://github.com/GluuFederation/casa/tree/version_4.1.0/extras/scripts) to `/opt/gluu/python/libs`
 
+Update Casa scripts (https://github.com/GluuFederation/community-edition-setup/blob/version_4.1.0/static/extension/person_authentication/Casa.py and https://github.com/GluuFederation/community-edition-setup/blob/version_4.1.0/static/extension/client_registration/Casa.py)
+
+Apply plugin updates (see below)
+
+Start casa
+
 ## Plugin updates
 
 For every `.jar` file in `/opt/gluu/jetty/casa/plugins` do:
