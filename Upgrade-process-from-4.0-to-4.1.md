@@ -16,7 +16,7 @@ Start casa
 
 For every `.jar` file in `/opt/gluu/jetty/casa/plugins` do:
 
-- Run `jar -xf META-INF/MANIFEST.MF` 
+- Run `jar -xf <jar_file> META-INF/MANIFEST.MF` 
 
 - Open `META-INF/MANIFEST.MF` (it's a properties file) and lookup entry `Plugin-Id`
 - If `Plugin-Id` is found in the table above, remove the jar file and download the new plugin file:
