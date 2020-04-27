@@ -21,4 +21,4 @@ Update acct linking plugin
 
 Since the app is open sourced, `/opt/dist/gluu/casa-al` does not exist anymore. The 2 files (xhtml + scripts) can be grabbed directly from github: https://github.com/GluuFederation/casa/tree/master/plugins/account-linking/extras
 
-The jar file is here
+The jar file is here (temporal until we have final 4.2 version): https://ox.gluu.org/maven/org/gluu/casa/plugins/account-linking/4.2.0-SNAPSHOT/account-linking-4.2.0-SNAPSHOT-jar-with-dependencies.jar
