@@ -36,13 +36,19 @@ Remove the jar files and download the new corresponding versions using the table
 
 If `strong-authn-settings` is found,  additionally do the following:
 
-In oxConfApplication json content add:
+In `oxConfApplication` json content add:
 
 ``` 
+"basic_2fa_settings": {
+	"autoEnable": false,
+	"allowSelfEnableDisable": true,
+	"min_creds": the same value of property min_creds_2FA of casa.json
+},
 "plugins_settings": {
 	"strong-authn-settings": {
 		"policy_2fa" : Copy the value of property policy_2fa found in original casa.json (if any)
 		"trusted_dev_settings": Copy the value of property trusted_dev_settings found in original casa.json (if any)
+		"basic_2fa_settings": the same contents used in outer basic_2fa_settings above
 	}
 }
 ```
@@ -53,4 +59,4 @@ If `account-linking` is found,  additionally do the following:
 
 - In the database, update attribute oxScript of the custom script with displayName=casa
 
-Since `/opt/dist/gluu/casa-al` does not exist anymore,  for this purpose use the files found at https://github.com/GluuFederation/casa/tree/master/plugins/account-linking/extras (temporal until the proper git branch is created)
+<!-- Since `/opt/dist/gluu/casa-al` does not exist anymore,  f-->For this purpose use the files found in this github folder: https://github.com/GluuFederation/casa/tree/master/plugins/account-linking/extras (temporal until the proper git branch is created)
