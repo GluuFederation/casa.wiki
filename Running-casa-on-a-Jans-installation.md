@@ -1,10 +1,10 @@
 **Notes**: 
-- Instructions here apply in an LDAP-based setup with Jetty 9
+- Instructions here apply to an LDAP-based installation using Jetty 9
 - Hostname used was `jans.kt.co`
 
 ## Client
 
-Register an OIDC client with the following (change hostname accordingly):
+Register an OIDC client (change hostname accordingly):
 
 - Redirect URI: `https://jans.kt.co/casa`
 - Redirect logout URI: `https://jans.kt.co/casa/bye.zul`
@@ -13,9 +13,7 @@ Register an OIDC client with the following (change hostname accordingly):
 - Response type: code
 - Grant types: refresh_token, client_credentials, authorization_code
 
-## Database
-
-Import the following taking into account the client registration details:
+Import the following to the database taking into account the client registration details:
 
 ```
 dn: ou=casa,ou=configuration,o=jans
@@ -58,7 +56,38 @@ mv casa-5.0.0-SNAPSHOT.war casa.war
 ```
 
 Startup test:
+
 ```
 java -jar -Dserver.base=/opt/jans/jetty/casa -Djans.base=/etc/jans -Dlog.base=/opt/jans/jetty/casa $JETTY_HOME/start.jar
 curl -k -i https://jans.kt.co/casa/health-check
 ```
+
+## Add custom libs
+
+- Add twilio jar and edit jans-auth-server XML descriptor. Use [this](https://gluu.org/docs/gluu-server/4.3/authn-guide/sms-otp/#add-twilio-library-to-oxauth) as a guide
+- Add [this jar](https://maven.gluu.org/maven/org/gluu/casa-config/5.0.0-SNAPSHOT/casa-config-5.0.0-SNAPSHOT.jar) as well
+
+Restart jans-auth-server
+
+## Add Casa scripts
+
+- Copy files `casa-*.py` (in https://github.com/GluuFederation/casa/tree/gluu_cloud/extras) to `/opt/gluu/python/libs/`. Linux user running casa must have read&write permissions to `libs` folder
+- Create a new script entry in the database using the contents of [this file](https://github.com/GluuFederation/casa/blob/gluu_cloud/extras/Casa.py). Create `supergluu_app_id` and `u2f_app_id` properties as in this [guide](https://github.com/GluuFederation/oxAuth/tree/master/Server/integrations/casa#configuration-properties)
+
+## Add directive to Apache Server
+
+Example:
+
+```
+    <Location /casa>
+        ProxyPass http://localhost:8080/casa retry=5 connectiontimeout=60 timeout=60
+        Order deny,allow
+        Allow from all 
+    </Location>
+```
+
+Restart Apache
+
+## Install plugins
+
+WIP
