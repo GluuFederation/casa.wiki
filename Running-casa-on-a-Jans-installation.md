@@ -47,10 +47,12 @@ export JETTY_HOME=/opt/jetty
 cd /opt/jans/jetty
 mkdir casa && cd casa
 mkdir plugins
+mkdir static
 
 java -jar $JETTY_HOME/start.jar --create-startd
 java -jar $JETTY_HOME/start.jar --add-to-start=jsp,servlet,http,deploy,console-capture,cdi-decorate
 cd webapps/
+wget https://github.com/GluuFederation/casa/raw/gluu_cloud/extras/casa_web_resources.xml
 wget https://maven.gluu.org/maven/org/gluu/casa/5.0.0-SNAPSHOT/casa-5.0.0-SNAPSHOT.war
 mv casa-5.0.0-SNAPSHOT.war casa.war
 ```
