@@ -55,13 +55,6 @@ wget https://maven.gluu.org/maven/org/gluu/casa/5.0.0-SNAPSHOT/casa-5.0.0-SNAPSH
 mv casa-5.0.0-SNAPSHOT.war casa.war
 ```
 
-Startup test:
-
-```
-java -jar -Dserver.base=/opt/jans/jetty/casa -Djans.base=/etc/jans -Dlog.base=/opt/jans/jetty/casa $JETTY_HOME/start.jar
-curl -k -i https://jans.kt.co/casa/health-check
-```
-
 ## Add custom libs
 
 - Add twilio jar and edit jans-auth-server XML descriptor. Use [this](https://gluu.org/docs/gluu-server/4.3/authn-guide/sms-otp/#add-twilio-library-to-oxauth) as a guide
@@ -87,6 +80,14 @@ Example:
 ```
 
 Restart Apache
+
+Casa startup test:
+
+```
+cd ..
+java -jar -Dserver.base=/opt/jans/jetty/casa -Djans.base=/etc/jans -Dlog.base=/opt/jans/jetty/casa $JETTY_HOME/start.jar
+curl -k -i https://jans.kt.co/casa/health-check
+```
 
 ## Install plugins
 
