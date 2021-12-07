@@ -57,6 +57,8 @@ wget https://maven.gluu.org/maven/org/gluu/casa/5.0.0-SNAPSHOT/casa-5.0.0-SNAPSH
 mv casa-5.0.0-SNAPSHOT.war casa.war
 ```
 
+Both `static` and `plugins` directories must be writable by operating system user running Casa.
+
 ## Add custom libs
 
 - Add twilio jar and edit jans-auth-server XML descriptor. Use [this](https://gluu.org/docs/gluu-server/4.3/authn-guide/sms-otp/#add-twilio-library-to-oxauth) as a guide
