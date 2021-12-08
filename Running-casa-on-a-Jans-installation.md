@@ -68,7 +68,7 @@ Restart jans-auth-server
 
 ## Add Casa scripts
 
-- Copy files `casa-*.py` (in https://github.com/GluuFederation/casa/tree/gluu_cloud/extras) to `/opt/gluu/python/libs/`. Linux user running casa must have read&write permissions to `libs` folder
+- Copy files `casa-external*.py` (in https://github.com/GluuFederation/casa/tree/gluu_cloud/extras) to `/opt/gluu/python/libs/`. Linux user running casa must have read&write permissions to `libs` folder
 - Create a new script entry in the database using the contents of [this file](https://github.com/GluuFederation/casa/blob/gluu_cloud/extras/Casa.py); use `casa` as `displayName` and `jansLevel` 1. Create `supergluu_app_id` and `u2f_app_id` properties as in this [guide](https://github.com/GluuFederation/oxAuth/tree/master/Server/integrations/casa#configuration-properties)
 
 ## Add directive to Apache Server
