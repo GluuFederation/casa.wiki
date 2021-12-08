@@ -1,6 +1,6 @@
 **Notes**: 
 - Instructions here apply to an LDAP-based installation using Jetty 9
-- Hostname used was `jans.kt.co`
+- Hostname used here was `jans.kt.co`
 
 ## Client
 
@@ -62,7 +62,7 @@ Both `static` and `plugins` directories must be writable by operating system use
 ## Add custom libs
 
 - Add twilio jar and edit jans-auth-server XML descriptor. Use [this](https://gluu.org/docs/gluu-server/4.3/authn-guide/sms-otp/#add-twilio-library-to-oxauth) as a guide
-- Add [this jar](https://maven.gluu.org/maven/org/gluu/casa-config/5.0.0-SNAPSHOT/casa-config-5.0.0-SNAPSHOT.jar) as well
+- Add [this jar](https://maven.gluu.org/maven/org/gluu/casa-config/5.0.0-SNAPSHOT/casa-config-5.0.0-SNAPSHOT.jar) as well. Separate paths with comma
 
 Restart jans-auth-server
 
